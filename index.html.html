@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visita Gerencial · PG-02-GI-06-A2</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/signature_pad/4.1.7/signature_pad.umd.min.js"></script>
+<style>
+:root{
+  --nv:#0a1628;--nm:#132240;--bl:#1a4a8a;--bll:#2563c0;
+  --ac:#f0a500;--acd:#c4841a;--rd:#c0392b;--gn:#1a7a3a;
+  --su:#f4f6fa;--ca:#fff;--br:#d0d8e8;--tx:#1a2035;--tm:#4a5568;--td:#8090aa;
+  --Cbg:#e6f4ec;--Cbr:#1a7a3a;--Nbg:#fdecea;--Nbr:#c0392b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--su);color:var(--tx);font-size:15px}
+header{background:var(--nv);position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(0,0,0,.3)}
+.hi{display:flex;align-items:center;gap:14px;padding:12px 20px}
+.logo{width:38px;height:38px;background:var(--ac);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ht{flex:1}.ht h1{font-size:15px;font-weight:700;color:#fff}.ht p{font-size:11px;color:#8899bb;margin-top:1px}
+.hc{font-size:11px;color:var(--ac);font-weight:600;border:1px solid var(--acd);border-radius:4px;padding:2px 7px}
+.pb{height:3px;background:var(--nm)}.pf{height:100%;background:var(--ac);transition:width .4s;width:0%}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 90px}
+.sec{background:var(--ca);border-radius:10px;border:1px solid var(--br);box-shadow:0 2px 12px rgba(10,22,40,.09);margin-bottom:20px;overflow:hidden}
+.sh{background:var(--nm);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:10px}
+.sh .ic{font-size:18px}.sh h2{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.sb{padding:18px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:600px){.g3{grid-template-columns:1fr}}
+.fl label{display:block;font-size:11px;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.fl input,.fl textarea{width:100%;padding:9px 12px;border:1.5px solid var(--br);border-radius:6px;font-size:14px;color:var(--tx);background:var(--su);outline:none;transition:border-color .2s,box-shadow .2s}
+.fl input:focus,.fl textarea:focus{border-color:var(--bll);box-shadow:0 0 0 3px rgba(37,99,192,.12);background:#fff}
+.fl textarea{resize:vertical;min-height:60px}
+.gr{display:flex;gap:8px;align-items:flex-end}.gr input{flex:1}
+.bgps{padding:9px 14px;background:var(--bl);color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:6px;transition:background .2s}
+.bgps:hover{background:var(--bll)}
+.gs{font-size:11px;margin-top:4px;color:var(--td)}.gs.ok{color:var(--gn)}.gs.er{color:var(--rd)}
+
+/* ── ITEM CARDS ── */
+.ic2{border:1.5px solid var(--br);border-radius:8px;margin-bottom:10px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.ic2.con{border-color:var(--Cbr)}.ic2.non{border-color:var(--Nbr);box-shadow:0 2px 8px rgba(192,57,43,.12)}
+.ihead{display:grid;grid-template-columns:36px 1fr auto;align-items:stretch;min-height:56px}
+.inum{background:var(--nv);color:var(--ac);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;min-width:36px}
+.itxt{padding:10px 14px;font-size:13px;line-height:1.55;display:flex;align-items:center}
+.ical{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 10px;background:var(--su);border-left:1px solid var(--br);min-width:64px}
+.cb{width:48px;height:30px;border-radius:5px;border:1.5px solid;font-size:12px;font-weight:700;cursor:pointer;background:transparent;transition:all .15s}
+.cb.C{border-color:var(--Cbr);color:var(--Cbr)}.cb.C.on{background:var(--Cbg);box-shadow:0 0 0 2px var(--Cbr)}
+.cb.N{border-color:var(--Nbr);color:var(--Nbr)}.cb.N.on{background:var(--Nbg);box-shadow:0 0 0 2px var(--Nbr)}
+
+/* ── NC PANEL ── */
+.ncp{display:none;border-top:2px solid var(--Nbr);background:#fffbfb;padding:14px 16px 16px}
+.ncp.open{display:block;animation:sd .2s ease}
+@keyframes sd{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.nct{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--Nbr);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.nct::before{content:'';display:inline-block;width:3px;height:14px;background:var(--Nbr);border-radius:2px}
+.ncp textarea{width:100%;padding:9px 12px;border:1.5px solid #e8b0aa;border-radius:6px;font-size:13px;color:var(--tx);background:#fff;outline:none;resize:vertical;min-height:72px;margin-bottom:12px;transition:border-color .2s}
+.ncp textarea:focus{border-color:var(--Nbr);box-shadow:0 0 0 3px rgba(192,57,43,.10)}
+.nfl{font-size:10px;font-weight:700;color:var(--Nbr);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.nfg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+
+/* ── FOTO SLOT (NC) ── */
+.fs{border:2px dashed var(--br);border-radius:7px;aspect-ratio:4/3;position:relative;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--su);transition:border-color .2s}
+.fs:hover{border-color:var(--Nbr)}.fs.has{border-style:solid;border-color:var(--Nbr)}
+.fs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fs .fcap{position:absolute;bottom:0;left:0;right:0;background:rgba(10,22,40,.72);color:#fff;font-size:9px;text-align:center;padding:3px}
+.fs .frm{position:absolute;top:3px;right:3px;background:rgba(192,57,43,.85);color:#fff;border:none;border-radius:50%;width:20px;height:20px;cursor:pointer;font-size:12px;display:none;align-items:center;justify-content:center}
+.fs.has .frm{display:flex}
+.fai{font-size:22px;color:var(--td)}.fat{font-size:9px;color:var(--td)}
+
+/* ── FOTO SLOT (general) ── */
+.fsg{border:2px dashed var(--br);border-radius:7px;aspect-ratio:4/3;position:relative;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--su);transition:border-color .2s}
+.fsg:hover{border-color:var(--bll)}.fsg.has{border-style:solid;border-color:var(--bl)}
+.fsg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fsg .fcap{position:absolute;bottom:0;left:0;right:0;background:rgba(10,22,40,.72);color:#fff;font-size:9px;text-align:center;padding:3px}
+.fsg .frm{position:absolute;top:3px;right:3px;background:rgba(192,57,43,.85);color:#fff;border:none;border-radius:50%;width:20px;height:20px;cursor:pointer;font-size:12px;display:none;align-items:center;justify-content:center}
+.fsg.has .frm{display:flex}
+
+/* ── TOTALES ── */
+.tots{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}
+.tc{border-radius:8px;padding:14px;text-align:center;border:1.5px solid}
+.tcc{background:var(--Cbg);border-color:var(--Cbr)}.tcn{background:var(--Nbg);border-color:var(--Nbr)}.tcl{background:#fff8e6;border-color:var(--ac)}
+.tn{font-size:28px;font-weight:800}.tl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+.tcc .tn{color:var(--gn)}.tcn .tn{color:var(--rd)}.tcl .tn{color:var(--acd);font-size:15px;margin-top:4px}
+.nb{margin-top:14px;border-radius:8px;padding:12px 16px;font-size:14px;font-weight:700;text-align:center;background:#fff8e6;border:2px solid var(--ac);color:var(--acd);transition:all .3s}
+.nb.exc{background:var(--Cbg);border-color:var(--gn);color:var(--gn)}.nb.req{background:var(--Nbg);border-color:var(--rd);color:var(--rd)}
+.rb{background:#fffbf0;border:1.5px solid var(--ac);border-radius:8px;padding:12px 16px;font-size:13px;color:var(--tm);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+
+/* ── OBS GENERALES ── */
+.or{display:grid;grid-template-columns:32px 1fr 80px 68px;gap:8px;padding:8px 0;border-bottom:1px solid var(--br);align-items:center}
+.or:last-child{border-bottom:none}
+.on2{font-size:12px;font-weight:700;color:var(--td);text-align:center}
+.oi{padding:7px 10px;border:1.5px solid var(--br);border-radius:6px;font-size:13px;background:var(--su);width:100%;outline:none}
+.oi:focus{border-color:var(--bll);background:#fff}
+.cbs{display:flex;gap:3px}
+.crb{padding:5px 6px;border-radius:4px;border:1.5px solid;font-size:10px;font-weight:700;cursor:pointer;background:transparent;transition:all .15s}
+.crb.A{border-color:var(--rd);color:var(--rd)}.crb.A.on{background:var(--Nbg);box-shadow:0 0 0 2px var(--rd)}
+.crb.M{border-color:var(--acd);color:var(--acd)}.crb.M.on{background:#fff8e6;box-shadow:0 0 0 2px var(--acd)}
+.crb.B{border-color:var(--gn);color:var(--gn)}.crb.B.on{background:var(--Cbg);box-shadow:0 0 0 2px var(--gn)}
+.api{padding:7px 8px;border:1.5px solid var(--br);border-radius:6px;font-size:13px;background:var(--su);outline:none;width:100%}
+.api:focus{border-color:var(--bll);background:#fff}
+
+/* ── CHARLA ── */
+.cr{padding:12px 0;border-bottom:1px solid var(--br)}.cr:last-child{border-bottom:none}
+.cq2{font-size:13px;font-weight:600;color:var(--tx);margin-bottom:6px}
+.cq2 span{color:var(--bl);margin-right:6px}
+.cta{width:100%;padding:9px 12px;border:1.5px solid var(--br);border-radius:6px;font-size:14px;background:var(--su);min-height:56px;resize:vertical;outline:none;color:var(--tx)}
+.cta:focus{border-color:var(--bll);box-shadow:0 0 0 3px rgba(37,99,192,.12);background:#fff}
+
+/* ── FIRMAS ── */
+.fg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+@media(max-width:600px){.fg{grid-template-columns:1fr}}
+.fb label{font-size:11px;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;display:block}
+.fw{border:1.5px solid var(--br);border-radius:8px;overflow:hidden;background:#fff}
+.fw canvas{display:block;width:100%;height:150px;cursor:crosshair;touch-action:none}
+.ftb{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:var(--su);border-top:1px solid var(--br)}
+.ftl{font-size:11px;color:var(--td)}
+.bcl{font-size:11px;padding:4px 10px;border-radius:4px;border:1px solid var(--br);background:#fff;cursor:pointer;color:var(--rd)}
+
+/* ── FOTOS GENERAL GRID ── */
+.fgg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+
+/* ── ACTION BAR ── */
+.ab{position:fixed;bottom:0;left:0;right:0;background:var(--nv);padding:12px 20px;display:flex;gap:10px;justify-content:center;box-shadow:0 -4px 20px rgba(0,0,0,.25);z-index:100}
+.btn{padding:11px 22px;border-radius:8px;border:none;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .2s}
+.bp{background:var(--ac);color:var(--nv)}.bp:hover{background:#ffc233}
+.bs{background:rgba(255,255,255,.10);color:#fff;border:1.5px solid rgba(255,255,255,.2)}.bs:hover{background:rgba(255,255,255,.18)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.toast{position:fixed;top:72px;right:16px;z-index:9999;background:var(--nv);color:#fff;padding:12px 18px;border-radius:8px;font-size:13px;font-weight:600;box-shadow:0 4px 20px rgba(0,0,0,.35);transform:translateX(120%);transition:transform .3s;max-width:320px;border-left:4px solid var(--ac)}
+.toast.show{transform:translateX(0)}.toast.ok{border-left-color:var(--gn)}.toast.er{border-left-color:var(--rd)}
+.sp{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sk .7s linear infinite}
+@keyframes sk{to{transform:rotate(360deg)}}.dn{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="hi">
+    <div class="logo">&#127981;</div>
+    <div class="ht"><h1>Reporte de Visita Gerencial</h1><p>GPS &middot; NC con texto y fotos &middot; Firmas &middot; PDF</p></div>
+    <div class="hc">PG-02-GI-06-A2</div>
+  </div>
+  <div class="pb"><div class="pf" id="pf"></div></div>
+</header>
+<div class="toast" id="t0"></div>
+<div class="wrap">
+
+<!-- DATOS -->
+<div class="sec"><div class="sh"><span class="ic">&#128203;</span><h2>Datos de la Visita</h2></div><div class="sb">
+  <div class="g3" style="margin-bottom:12px">
+    <div class="fl"><label>Equipo</label><input id="equipo" placeholder="N&deg; de equipo"></div>
+    <div class="fl"><label>Pozo</label><input id="pozo" placeholder="Nombre del pozo"></div>
+    <div class="fl"><label>Fecha</label><input type="date" id="fecha"></div>
+  </div>
+  <div class="g3" style="margin-bottom:12px">
+    <div class="fl"><label>Sup. Turno</label><input id="sT"></div>
+    <div class="fl"><label>Jefe de Campo</label><input id="jC"></div>
+    <div class="fl"><label>Base</label><input id="ba"></div>
+  </div>
+  <div class="g3" style="margin-bottom:12px">
+    <div class="fl"><label>Jefe de Equipo</label><input id="jE"></div>
+    <div class="fl"><label>Sup. Cliente</label><input id="sC"></div>
+    <div class="fl"><label>Cliente</label><input id="cl"></div>
+  </div>
+  <div class="fl" style="margin-bottom:12px"><label>Maniobra en Curso</label><input id="mn" placeholder="Describir la maniobra en ejecuci&oacute;n al momento de la visita"></div>
+  <div class="fl" style="margin-bottom:12px"><label>Evaluador/es</label><input id="ev" placeholder="Nombre/s del evaluador/es"></div>
+  <div class="fl"><label>&#128205; Ubicaci&oacute;n GPS</label>
+    <div class="gr"><input id="gc" placeholder="Coordenadas" readonly><button class="bgps" onclick="capGPS()">&#128225; Capturar</button></div>
+    <div class="gs" id="gs">Sin ubicaci&oacute;n registrada</div>
+  </div>
+</div></div>
+
+<!-- VERIFICACIONES -->
+<div class="sec"><div class="sh"><span class="ic">&#9989;</span><h2>Verificaciones en Equipo</h2></div><div class="sb">
+  <div class="rb">&#9888;&#65039; <strong>Referencias:</strong> &nbsp;C = Cumple &nbsp;|&nbsp; NC = No Cumple &mdash; Al marcar <strong>NC</strong> se abre panel con observaci&oacute;n y 3 fotos de evidencia</div>
+  <div id="iC"></div>
+  <div class="tots">
+    <div class="tc tcc"><div class="tn" id="tC">0</div><div class="tl" style="color:var(--gn)">C &middot; Cumple</div></div>
+    <div class="tc tcn"><div class="tn" id="tN">0</div><div class="tl" style="color:var(--rd)">NC &middot; No Cumple</div></div>
+    <div class="tc tcl"><div class="tn" id="nR">&mdash;</div><div class="tl" style="color:var(--acd)">Nivel</div></div>
+  </div>
+  <div class="nb" id="nb">Complete las verificaciones para ver el nivel</div>
+</div></div>
+
+<!-- ESCALA -->
+<div class="sec"><div class="sh"><span class="ic">&#128202;</span><h2>Escala de Calificaci&oacute;n</h2></div><div class="sb">
+  <table style="width:100%;border-collapse:collapse;font-size:13px">
+    <tr style="background:var(--nv);color:#fff"><th style="padding:8px 12px;text-align:left">Cantidad de C &middot; Cumple</th><th style="padding:8px 12px;text-align:left">Calificaci&oacute;n</th></tr>
+    <tr style="background:#fdecea"><td style="padding:7px 12px;border-bottom:1px solid var(--br)">Hasta 8 inclusive</td><td style="padding:7px 12px;border-bottom:1px solid var(--br);font-weight:700;color:var(--rd)">Requiere Mejora</td></tr>
+    <tr><td style="padding:7px 12px;border-bottom:1px solid var(--br)">De 9 a 11</td><td style="padding:7px 12px;border-bottom:1px solid var(--br);font-weight:700;color:var(--bl)">Bueno</td></tr>
+    <tr style="background:var(--su)"><td style="padding:7px 12px;border-bottom:1px solid var(--br)">De 12 a 14</td><td style="padding:7px 12px;border-bottom:1px solid var(--br);font-weight:700;color:var(--acd)">Muy Bueno</td></tr>
+    <tr style="background:var(--Cbg)"><td style="padding:7px 12px">15</td><td style="padding:7px 12px;font-weight:700;color:var(--gn)">&#11088; Excelente</td></tr>
+  </table>
+</div></div>
+
+<!-- OBS GENERALES -->
+<div class="sec"><div class="sh"><span class="ic">&#128269;</span><h2>Observaciones Generales</h2></div><div class="sb">
+  <div style="display:grid;grid-template-columns:32px 1fr 80px 68px;gap:8px;padding:6px 0;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--td)">
+    <div></div><div>Descripci&oacute;n</div><div style="text-align:center">Criticidad</div><div>AP Nro.</div>
+  </div>
+  <div id="oC"></div>
+</div></div>
+
+<!-- CHARLA -->
+<div class="sec"><div class="sh"><span class="ic">&#128172;</span><h2>Charla con el Personal del Equipo</h2></div><div class="sb" id="chC"></div></div>
+
+<!-- FOTOS GENERALES -->
+<div class="sec"><div class="sh"><span class="ic">&#128247;</span><h2>Registro Fotogr&aacute;fico General</h2></div><div class="sb"><div class="fgg" id="fgg"></div></div></div>
+
+<!-- FIRMAS -->
+<div class="sec"><div class="sh"><span class="ic">&#9997;&#65039;</span><h2>Firmas</h2></div><div class="sb"><div class="fg" id="fiC"></div></div></div>
+
+</div><!-- /wrap -->
+
+<div class="ab">
+  <button class="btn bs" onclick="limp()">&#128465;&#65039; Limpiar</button>
+  <button class="btn bs" onclick="genPDF()">&#128196; Ver PDF</button>
+  <button class="btn bp" id="bE" onclick="envi()">
+    <span id="bT">&#128228; Enviar a SharePoint</span>
+    <span id="bS" class="sp dn"></span>
+  </button>
+</div>
+<div id="hi"></div>
+
+<script>
+// ═══════════════════════════
+// CONFIG
+// ═══════════════════════════
+const FURL = "https://prod-XX.westus.logic.azure.com/TU_URL_AQUI";
+const CK   = "visita-gerencial-2026";
+const MK   = 800;   // max KB por foto
+const FPI  = 3;     // fotos por item NC
+
+const ITS = [
+  "La inducción se realizó correctamente – ¿Se cuenta con la última cartilla de recepción y RDI?",
+  "¿Las acciones correctivas de incidentes se entienden y están implementadas las que aplican?",
+  "¿El equipo tiene disponible y en conocimiento los objetivos de Seguridad, Performance y M. Ambiente anuales? ¿El personal menciona ejemplos concretos de cómo su tarea diaria aporta al logro de los objetivos?",
+  "¿El equipo cumple con los Aspectos Focales, según el Plan de Mejora del 1% y Matriz de Cumplimiento disponible en Power BI? ¿Existen evidencias de un Plan de acción en curso para mejorar la performance del equipo si lo requiere? ¿Se realizó devolución al personal por el logro de objetivos?",
+  "¿El personal aporta sugerencias o mejoras, y están registradas y gestionadas (PG-09-RI-01-A2)? ¿Existen registros actualizados de propuestas del personal y se evidencia seguimiento?",
+  "¿Surgieron mejoras en esta visita para el Equipo y/o el sector?",
+  "¿Existen evidencias de que la última campaña de seguridad vigente fue comunicada y aplicada en el equipo? (ej.: Plan de Verano/Invierno, campaña de Manos, 5S, Big 5, otras).",
+  "¿Las encuestas de satisfacción al cliente cumplen el objetivo anual fijado? ¿Los reclamos están gestionados, se cargaron APs de los reclamos?",
+  "¿Se cumple con la correcta Gestión Ambiental: clasificación de residuos, bandejas de contención libre de fluidos, equipos y herramientas libres de fugas, pérdidas?",
+  "¿Se encuentra el equipamiento crítico en condiciones seguras? (estado de cable de aparejo, BOP, acumulador, trip tank, choke manifold, Válvula FOSV, sistemas de emergencia).",
+  "¿Se cumple con los estándares de orden y limpieza, las herramientas se encuentran en buen estado y consignadas?",
+  "¿El personal tiene acceso a la carga digital de Observaciones Preventivas, se proporciona retroalimentación al personal sobre las Detenciones de Tarea destacadas de la semana? ¿La Tablet está disponible y funciona correctamente?",
+  "¿Hay evidencias de la participación y carga en el sistema de la visita de los mandos medios al Equipo por Jefes de Campo, Sup. de Mto, Sup SSMAC?",
+  "¿Durante la visita se observó disciplina Operativa, el personal cumple con las medidas de control establecidas en la reunión pre-tarea, ATS, IPERC, Permisos de Trabajo?",
+  "¿Las cámaras funcionan correctamente, la pantalla está disponible y permite visualizar cada cámara?"
+];
+const CHS = [
+  "¿Cómo se planificó la reunión de inicio de jornada?",
+  "¿La supervisión del equipo realizó la Ronda de media Jornada para verificar que se cumple lo acordado en la Reunión Pre-tarea, hay evidencias?",
+  "¿Se realizó alguna Observación preventiva actitudinal en la jornada?",
+  "¿Se conoce la Política APIT, cómo se aplica?",
+  "¿Tienen alguna propuesta de mejora para la maniobra en curso?",
+  "¿El personal está utilizando las herramientas en forma segura?",
+  "¿El personal está fuera de la Línea de Fuego, posición segura de las manos?"
+];
+const FGN = ["Vista General","Área de Trabajo","Equipamiento Crítico","Orden y Limpieza","Evidencia 1","Evidencia 2"];
+const FIC = ["Jefe de Equipo","Encargado de Turno","Evaluador/es"];
+
+// ── STATE ──
+let cal={}, ncD={}, obs={}, cha={}, fgn={}, pads={}, gps=null, busy=false;
+
+// ═══════════════════════════
+// INIT
+// ═══════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('fecha').value = new Date().toISOString().slice(0,10);
+  bldI(); bldO(); bldCh(); bldFGN(); bldFi();
+  ldD(); upT(); upP();
+});
+
+// ═══════════════════════════
+// BUILD ITEMS
+// ═══════════════════════════
+function bldI() {
+  const c = document.getElementById('iC');
+  ITS.forEach((txt, i) => {
+    const n = i + 1;
+    // foto slots
+    let fs = '';
+    for (let f = 0; f < FPI; f++)
+      fs += `<div class="fs" id="fs${n}_${f}" onclick="document.getElementById('fi${n}_${f}').click()">` +
+            `<span class="fai">📷</span><span class="fat">Foto ${f+1}</span>` +
+            `<img id="fim${n}_${f}" src="" style="display:none">` +
+            `<div class="fcap">Foto ${f+1} · Ítem ${n}</div>` +
+            `<button class="frm" onclick="rmIF(${n},${f},event)">✕</button></div>`;
+
+    const d = document.createElement('div');
+    d.className = 'ic2'; d.id = 'ic' + n;
+    d.innerHTML =
+      `<div class="ihead">` +
+        `<div class="inum">${n}</div>` +
+        `<div class="itxt">${txt}</div>` +
+        `<div class="ical">` +
+          `<button class="cb C" onclick="setC(${n},'C')">C</button>` +
+          `<button class="cb N" onclick="setC(${n},'NC')">NC</button>` +
+        `</div>` +
+      `</div>` +
+      `<div class="ncp" id="np${n}">` +
+        `<div class="nct">NC — Observación del ítem</div>` +
+        `<textarea id="nct${n}" placeholder="Describir el hallazgo observado..." oninput="sNC(${n})"></textarea>` +
+        `<div class="nfl">📷 Fotos de evidencia</div>` +
+        `<div class="nfg">${fs}</div>` +
+      `</div>`;
+    c.appendChild(d);
+
+    // hidden file inputs
+    for (let f = 0; f < FPI; f++) {
+      const inp = document.createElement('input');
+      inp.type='file'; inp.accept='image/*'; inp.capture='environment';
+      inp.id=`fi${n}_${f}`; inp.style.display='none';
+      inp.onchange = e => hIF(e, n, f);
+      document.getElementById('hi').appendChild(inp);
+    }
+  });
+}
+
+// ═══════════════════════════
+// CALIFICACIÓN
+// ═══════════════════════════
+function setC(n, val) {
+  cal[n] = cal[n] === val ? null : val;
+  const card = document.getElementById('ic'+n);
+  const np   = document.getElementById('np'+n);
+  card.querySelectorAll('.cb').forEach(b => b.classList.remove('on'));
+  card.classList.remove('con','non');
+  if (cal[n]==='C')  { card.querySelector('.cb.C').classList.add('on'); card.classList.add('con'); np.classList.remove('open'); }
+  if (cal[n]==='NC') { card.querySelector('.cb.N').classList.add('on'); card.classList.add('non'); np.classList.add('open');
+    setTimeout(() => np.scrollIntoView({behavior:'smooth', block:'nearest'}), 60); }
+  upT(); svD();
+}
+
+function upT() {
+  let c=0, n=0;
+  for (let i=1; i<=15; i++) { if(cal[i]==='C') c++; else if(cal[i]==='NC') n++; }
+  document.getElementById('tC').textContent = c;
+  document.getElementById('tN').textContent = n;
+  let lv='—', cls='';
+  if (c+n>0) {
+    if (c<=8)  { lv='Requiere Mejora'; cls='req'; }
+    else if (c<=11) { lv='Bueno'; }
+    else if (c<=14) { lv='Muy Bueno'; }
+    else { lv='⭐ Excelente'; cls='exc'; }
+  }
+  document.getElementById('nR').textContent = c+n>0 ? lv : '—';
+  const nb = document.getElementById('nb');
+  nb.textContent = c+n>0 ? `Calificación: ${lv} (${c} de 15 ítems Cumplen)` : 'Complete las verificaciones para ver el nivel';
+  nb.className = 'nb ' + cls;
+  upP();
+}
+
+// ═══════════════════════════
+// NC STATE
+// ═══════════════════════════
+function sNC(n) {
+  if (!ncD[n]) ncD[n] = {t:'', f:{}};
+  ncD[n].t = document.getElementById('nct'+n)?.value || '';
+  svD();
+}
+
+async function hIF(e, n, f) {
+  const file = e.target.files[0]; if (!file) return;
+  const du = await cmpI(file, MK);
+  if (!ncD[n]) ncD[n] = {t:'', f:{}};
+  ncD[n].f[f] = du;
+  const sl = document.getElementById(`fs${n}_${f}`);
+  const im = document.getElementById(`fim${n}_${f}`);
+  im.src = du; im.style.display = 'block';
+  sl.classList.add('has');
+  sl.querySelector('.fai').style.display = 'none';
+  sl.querySelector('.fat').style.display = 'none';
+  svD();
+}
+
+function rmIF(n, f, e) {
+  e.stopPropagation();
+  if (ncD[n]?.f) delete ncD[n].f[f];
+  const sl = document.getElementById(`fs${n}_${f}`);
+  const im = document.getElementById(`fim${n}_${f}`);
+  im.src=''; im.style.display='none';
+  sl.classList.remove('has');
+  sl.querySelector('.fai').style.display = '';
+  sl.querySelector('.fat').style.display = '';
+  document.getElementById(`fi${n}_${f}`).value = '';
+  svD();
+}
+
+// ═══════════════════════════
+// OBS GENERALES
+// ═══════════════════════════
+function bldO() {
+  const c = document.getElementById('oC');
+  for (let i=1; i<=20; i++) {
+    const r = document.createElement('div'); r.className='or';
+    r.innerHTML = `<div class="on2">${i}</div>` +
+      `<input class="oi" id="ot${i}" placeholder="Observación..." oninput="sO(${i})">` +
+      `<div class="cbs"><button class="crb A" id="oA${i}" onclick="sCr(${i},'A')">A</button>` +
+      `<button class="crb M" id="oM${i}" onclick="sCr(${i},'M')">M</button>` +
+      `<button class="crb B" id="oB${i}" onclick="sCr(${i},'B')">B</button></div>` +
+      `<input class="api" id="oa${i}" placeholder="AP Nro." oninput="sO(${i})">`;
+    c.appendChild(r);
+  }
+}
+function sCr(n, x) {
+  if (!obs[n]) obs[n]={};
+  obs[n].c = obs[n].c===x ? null : x;
+  ['A','M','B'].forEach(y => document.getElementById('o'+y+n)?.classList.remove('on'));
+  if (obs[n].c) document.getElementById('o'+obs[n].c+n)?.classList.add('on');
+  svD();
+}
+function sO(n) {
+  if (!obs[n]) obs[n]={};
+  obs[n].t = document.getElementById('ot'+n)?.value||'';
+  obs[n].a = document.getElementById('oa'+n)?.value||'';
+  svD();
+}
+
+// ═══════════════════════════
+// CHARLA
+// ═══════════════════════════
+function bldCh() {
+  const c = document.getElementById('chC');
+  CHS.forEach((q, i) => {
+    const n = i+1;
+    const d = document.createElement('div'); d.className='cr';
+    d.innerHTML = `<div class="cq2"><span>${n}.</span>${q}</div>` +
+      `<textarea class="cta" id="ch${n}" oninput="sCh(${n})" placeholder="Respuesta..."></textarea>`;
+    c.appendChild(d);
+  });
+}
+function sCh(n) { cha[n] = document.getElementById('ch'+n)?.value||''; svD(); }
+
+// ═══════════════════════════
+// FOTOS GENERALES
+// ═══════════════════════════
+function bldFGN() {
+  const g = document.getElementById('fgg');
+  FGN.forEach((lbl, i) => {
+    const s = document.createElement('div'); s.className='fsg'; s.id='fg'+i;
+    s.innerHTML = `<span class="fai">📷</span><span class="fat">${lbl}</span>` +
+      `<img id="fgi${i}" src="" style="display:none">` +
+      `<div class="fcap">${lbl}</div>` +
+      `<button class="frm" onclick="rmFG(${i},event)">✕</button>`;
+    s.onclick = () => document.getElementById('fgi_'+i).click();
+    g.appendChild(s);
+    const inp = document.createElement('input');
+    inp.type='file'; inp.accept='image/*'; inp.capture='environment';
+    inp.id='fgi_'+i; inp.style.display='none';
+    inp.onchange = e => hFG(e, i, lbl);
+    document.getElementById('hi').appendChild(inp);
+  });
+}
+async function hFG(e, i, lbl) {
+  const file = e.target.files[0]; if (!file) return;
+  const du = await cmpI(file, MK);
+  fgn[i] = {lbl, du};
+  const s = document.getElementById('fg'+i), im = document.getElementById('fgi'+i);
+  im.src=du; im.style.display='block'; s.classList.add('has');
+  s.querySelector('.fai').style.display='none'; s.querySelector('.fat').style.display='none';
+  svD();
+}
+function rmFG(i, e) {
+  e.stopPropagation(); delete fgn[i];
+  const s = document.getElementById('fg'+i), im = document.getElementById('fgi'+i);
+  im.src=''; im.style.display='none'; s.classList.remove('has');
+  s.querySelector('.fai').style.display=''; s.querySelector('.fat').style.display='';
+  document.getElementById('fgi_'+i).value=''; svD();
+}
+
+// ═══════════════════════════
+// FIRMAS
+// ═══════════════════════════
+function bldFi() {
+  const c = document.getElementById('fiC');
+  FIC.forEach((lbl, i) => {
+    const d = document.createElement('div'); d.className='fb';
+    d.innerHTML = `<label>${lbl}</label><div class="fw">` +
+      `<canvas id="fc${i}" width="300" height="150"></canvas>` +
+      `<div class="ftb"><span class="ftl">${lbl}</span><button class="bcl" onclick="clF(${i})">Limpiar</button></div></div>`;
+    c.appendChild(d);
+  });
+  requestAnimationFrame(() => {
+    FIC.forEach((_, i) => {
+      const cv = document.getElementById('fc'+i);
+      const p  = new SignaturePad(cv, {penColor:'#0a1628', minWidth:1.5, maxWidth:2.5});
+      p.addEventListener('afterUpdateStroke', svD);
+      pads[i] = p; rsF(i);
+    });
+    window.addEventListener('resize', () => FIC.forEach((_, i) => rsF(i)));
+  });
+}
+function rsF(i) {
+  const cv = document.getElementById('fc'+i); if (!cv) return;
+  const r = Math.max(window.devicePixelRatio||1, 1), w = cv.offsetWidth;
+  cv.width=w*r; cv.height=150*r; cv.getContext('2d').scale(r,r); pads[i]?.clear();
+}
+function clF(i) { pads[i]?.clear(); svD(); }
+
+// ═══════════════════════════
+// GPS
+// ═══════════════════════════
+function capGPS() {
+  const s = document.getElementById('gs'); s.textContent='📡 Obteniendo...'; s.className='gs';
+  if (!navigator.geolocation) { s.textContent='GPS no disponible.'; s.className='gs er'; return; }
+  navigator.geolocation.getCurrentPosition(p => {
+    const {latitude:la, longitude:lo, accuracy:ac} = p.coords;
+    gps = {la,lo,ac};
+    document.getElementById('gc').value = `${la.toFixed(6)}, ${lo.toFixed(6)}`;
+    s.textContent = `✅ Capturado (±${Math.round(ac)}m)`; s.className='gs ok'; svD();
+  }, err => { s.textContent=`⚠️ ${err.message}`; s.className='gs er'; }, {enableHighAccuracy:true,timeout:15000});
+}
+
+// ═══════════════════════════
+// PROGRESS
+// ═══════════════════════════
+function upP() {
+  const fi = ['equipo','pozo','fecha','ev'].filter(id => document.getElementById(id)?.value?.trim()).length;
+  const cf = Object.values(cal).filter(v=>v).length;
+  document.getElementById('pf').style.width = Math.min(100, Math.round((fi+cf)/19*100)) + '%';
+}
+const v = id => document.getElementById(id)?.value?.trim()||'';
+
+// ═══════════════════════════
+// DRAFT (localStorage)
+// ═══════════════════════════
+function svD() {
+  try {
+    localStorage.setItem('vg6', JSON.stringify({
+      v:6,
+      h:{eq:v('equipo'),pz:v('pozo'),fe:v('fecha'),sT:v('sT'),jC:v('jC'),ba:v('ba'),jE:v('jE'),sC:v('sC'),cl:v('cl'),mn:v('mn'),ev:v('ev')},
+      gc:v('gc'), gps, cal, ncD, obs, cha
+    }));
+  } catch(e) {}
+}
+function ldD() {
+  try {
+    const r = localStorage.getItem('vg6'); if(!r) return;
+    const d = JSON.parse(r); if(d.v!==6) return;
+    const m = {equipo:'eq',pozo:'pz',fecha:'fe',sT:'sT',jC:'jC',ba:'ba',jE:'jE',sC:'sC',cl:'cl',mn:'mn',ev:'ev'};
+    Object.entries(m).forEach(([id,k]) => { const el=document.getElementById(id); if(el) el.value=d.h[k]||''; });
+    if(d.gc) document.getElementById('gc').value = d.gc;
+    if(d.gps) { gps=d.gps; document.getElementById('gs').textContent=`✅ Guardado (±${Math.round(d.gps.ac)}m)`; document.getElementById('gs').className='gs ok'; }
+    cal = d.cal||{};
+    Object.entries(cal).forEach(([n,val]) => {
+      if(!val) return;
+      const card=document.getElementById('ic'+n), np=document.getElementById('np'+n);
+      if(!card) return;
+      card.classList.remove('con','non');
+      if(val==='C')  { card.querySelector('.cb.C')?.classList.add('on'); card.classList.add('con'); }
+      if(val==='NC') { card.querySelector('.cb.N')?.classList.add('on'); card.classList.add('non'); np?.classList.add('open'); }
+    });
+    ncD = d.ncD||{};
+    Object.entries(ncD).forEach(([n,o]) => {
+      const te = document.getElementById('nct'+n); if(te) te.value=o.t||'';
+      if(o.f) Object.entries(o.f).forEach(([f,du]) => {
+        if(!du) return;
+        const sl=document.getElementById(`fs${n}_${f}`), im=document.getElementById(`fim${n}_${f}`);
+        if(sl&&im){im.src=du;im.style.display='block';sl.classList.add('has');sl.querySelector('.fai').style.display='none';sl.querySelector('.fat').style.display='none';}
+      });
+    });
+    obs = d.obs||{};
+    Object.entries(obs).forEach(([n,o]) => {
+      const t=document.getElementById('ot'+n); if(t) t.value=o.t||'';
+      const a=document.getElementById('oa'+n); if(a) a.value=o.a||'';
+      if(o.c) document.getElementById('o'+o.c+n)?.classList.add('on');
+    });
+    cha = d.cha||{};
+    Object.entries(cha).forEach(([n,tx]) => { const el=document.getElementById('ch'+n); if(el) el.value=tx; });
+  } catch(e) {}
+}
+
+// ═══════════════════════════
+// COMPRESIÓN
+// ═══════════════════════════
+function cmpI(file, maxKB) {
+  return new Promise(res => {
+    const img=new Image(), url=URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const cv=document.createElement('canvas'); let{width:w,height:h}=img;
+      const mx=1200; if(w>mx||h>mx){const r=Math.min(mx/w,mx/h);w=Math.round(w*r);h=Math.round(h*r);}
+      cv.width=w; cv.height=h; cv.getContext('2d').drawImage(img,0,0,w,h);
+      let q=0.82;
+      const t=()=>{ const d=cv.toDataURL('image/jpeg',q); if(d.length*.75/1024<=maxKB||q<0.35){res(d);return;} q-=0.08; t(); };
+      t();
+    };
+    img.src = url;
+  });
+}
+
+// ═══════════════════════════
+// PDF
+// ═══════════════════════════
+async function genPDF() {
+  shT('Generando PDF...','');
+  const {jsPDF} = window.jspdf;
+  const doc = new jsPDF({orientation:'p', unit:'mm', format:'a4'});
+  const W=210, M=12, CW=W-M*2; let y=M;
+  const chk = (n=15) => { if(y+n>280){doc.addPage();y=M;} };
+
+  // HEADER
+  doc.setFillColor(10,22,40); doc.rect(0,0,210,22,'F');
+  doc.setFont('helvetica','bold'); doc.setFontSize(14); doc.setTextColor(240,165,0);
+  doc.text('Reporte de Visita Gerencial', M, 10);
+  doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(136,153,187);
+  doc.text('PG-02-GI-06-A2  |  Rev.12  |  ' + new Date().toLocaleString('es-AR'), M, 17);
+  y = 28;
+
+  // DATOS CABECERA
+  const hd = [
+    ['Equipo',v('equipo')],['Pozo',v('pozo')],['Fecha',v('fecha')],
+    ['Sup. Turno',v('sT')],['Jefe de Campo',v('jC')],['Base',v('ba')],
+    ['Jefe de Equipo',v('jE')],['Sup. Cliente',v('sC')],['Cliente',v('cl')],
+    ['Maniobra',v('mn')],['Evaluador/es',v('ev')]
+  ];
+  if(gps) hd.push(['GPS', `${gps.la.toFixed(6)}, ${gps.lo.toFixed(6)} (±${Math.round(gps.ac)}m)`]);
+  const hr = Math.ceil(hd.length/2);
+  doc.setFillColor(244,246,250); doc.roundedRect(M,y,CW,4+hr*7,2,2,'F');
+  hd.forEach(([l,val],i) => {
+    const co=i%2, ro=Math.floor(i/2), x=M+4+co*(CW/2), yy=y+7+ro*7;
+    doc.setFont('helvetica','bold'); doc.setFontSize(7); doc.setTextColor(74,85,104); doc.text(l.toUpperCase()+':', x, yy);
+    doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.setTextColor(26,32,53); doc.text(String(val||'—'), x+22, yy);
+  });
+  y += 4 + hr*7 + 6;
+
+  // VERIFICACIONES
+  chk(20);
+  doc.setFillColor(10,22,40); doc.rect(M,y,CW,7,'F');
+  doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(240,165,0);
+  doc.text('VERIFICACIONES EN EQUIPO', M+3, y+5); y+=10;
+
+  ITS.forEach((txt, idx) => {
+    const n=idx+1, cv=cal[n], nd=ncD[n];
+    const ln = doc.splitTextToSize(txt, CW-58);
+    const rh = Math.max(10, ln.length*4.5+4);
+    chk(rh+2);
+    const bg = idx%2===0 ? [255,255,255] : [244,246,250];
+    doc.setFillColor(...bg); doc.rect(M,y,CW,rh,'F');
+    doc.setDrawColor(208,216,232); doc.rect(M,y,CW,rh);
+    doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(10,22,40);
+    doc.text(String(n), M+6, y+rh/2+1.5, {align:'center'});
+    doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(26,32,53);
+    doc.text(ln, M+12, y+5);
+    const bx = M+CW-14;
+    if(cv==='C')  { doc.setFillColor(26,122,58); doc.circle(bx,y+rh/2,4,'F'); doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(7); doc.text('C',bx,y+rh/2+1,{align:'center'}); }
+    if(cv==='NC') { doc.setFillColor(192,57,43); doc.roundedRect(bx-6,y+rh/2-4,12,8,1,1,'F'); doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(7); doc.text('NC',bx,y+rh/2+1,{align:'center'}); }
+    y += rh;
+
+    // NC DETALLE en PDF
+    if(cv==='NC' && nd && (nd.t?.trim() || Object.keys(nd.f||{}).some(k=>nd.f[k]))) {
+      chk(20); let py = y+2;
+      doc.setFillColor(253,236,234); doc.rect(M,y,CW,2,'F');
+      if(nd.t?.trim()) {
+        doc.setFont('helvetica','bold'); doc.setFontSize(7); doc.setTextColor(192,57,43);
+        doc.text('OBSERVACIÓN:', M+6, py+4);
+        doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(50,50,50);
+        const dl = doc.splitTextToSize(nd.t, CW-44);
+        doc.text(dl, M+38, py+4);
+        py += dl.length*4.5+4;
+      }
+      const fks = Object.keys(nd.f||{}).filter(k=>nd.f[k]);
+      if(fks.length) {
+        chk(42); const fw=(CW-16)/3, fh=fw*.75;
+        fks.forEach((k,fi) => {
+          const fx = M+4+fi*(fw+4);
+          try { doc.addImage(nd.f[k],'JPEG',fx,py,fw,fh); } catch(e){}
+        });
+        py += fh+6;
+      }
+      doc.setFillColor(192,57,43); doc.rect(M,y,3,py-y,'F');
+      y = py+2;
+    }
+  });
+
+  // TOTALES
+  chk(16); y+=4;
+  const tc=Object.values(cal).filter(x=>x==='C').length, tn=Object.values(cal).filter(x=>x==='NC').length;
+  const nv = tc<=8&&tc+tn>0?'Requiere Mejora':tc<=11?'Bueno':tc<=14?'Muy Bueno':'Excelente';
+  doc.setFillColor(240,165,0); doc.roundedRect(M,y,CW,10,2,2,'F');
+  doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(10,22,40);
+  doc.text(`C: ${tc}  |  NC: ${tn}  |  Calificación: ${nv}`, W/2, y+7, {align:'center'}); y+=16;
+
+  // OBS GENERALES
+  const obsL = Object.entries(obs).filter(([,o])=>o.t?.trim());
+  if(obsL.length) {
+    chk(20); doc.setFillColor(10,22,40); doc.rect(M,y,CW,7,'F');
+    doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(240,165,0);
+    doc.text('OBSERVACIONES GENERALES', M+3, y+5); y+=10;
+    obsL.forEach(([n,o]) => {
+      chk(12);
+      const cc=o.c==='A'?[192,57,43]:o.c==='M'?[196,132,26]:[26,122,58];
+      doc.setFillColor(...cc); doc.rect(M,y,3,9,'F');
+      doc.setFillColor(244,246,250); doc.rect(M+3,y,CW-3,9,'F');
+      doc.setFont('helvetica','bold'); doc.setFontSize(8); doc.setTextColor(74,85,104); doc.text(`${n}.`, M+6, y+6);
+      doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.setTextColor(26,32,53);
+      doc.text(doc.splitTextToSize(o.t, CW-42), M+14, y+6);
+      if(o.a){doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(74,85,104);doc.text('AP:'+o.a, M+CW-11, y+6);}
+      y+=10;
+    }); y+=4;
+  }
+
+  // CHARLA
+  const chaL = Object.entries(cha).filter(([,t])=>t?.trim());
+  if(chaL.length) {
+    chk(20); doc.setFillColor(10,22,40); doc.rect(M,y,CW,7,'F');
+    doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(240,165,0);
+    doc.text('CHARLA CON EL PERSONAL', M+3, y+5); y+=10;
+    chaL.forEach(([n,tx]) => {
+      chk(20);
+      doc.setFont('helvetica','bold'); doc.setFontSize(8); doc.setTextColor(26,74,138);
+      const ql = doc.splitTextToSize(`${n}. ${CHS[n-1]}`, CW-4);
+      doc.text(ql, M+2, y+5); y+=ql.length*4.5+2;
+      doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.setTextColor(26,32,53);
+      const rl = doc.splitTextToSize(tx, CW-8);
+      doc.text(rl, M+6, y+2); y+=rl.length*4.5+6;
+    });
+  }
+
+  // FOTOS GENERALES
+  const fga = Object.entries(fgn);
+  if(fga.length) {
+    doc.addPage(); y=M;
+    doc.setFillColor(10,22,40); doc.rect(M,y,CW,7,'F');
+    doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(240,165,0);
+    doc.text('REGISTRO FOTOGRÁFICO GENERAL', M+3, y+5); y+=12;
+    const fw=(CW-6)/2, fh=fw*.75; let col=0;
+    for(const [,fo] of fga) {
+      chk(fh+12); const fx=M+col*(fw+6);
+      try{doc.addImage(fo.du,'JPEG',fx,y,fw,fh);}catch(e){}
+      doc.setFont('helvetica','bold'); doc.setFontSize(8); doc.setTextColor(10,22,40);
+      doc.text(fo.lbl, fx+fw/2, y+fh+5, {align:'center'});
+      col++; if(col>=2){col=0;y+=fh+10;}
+    }
+    if(col>0) y+=fh+10;
+  }
+
+  // FIRMAS
+  const hs = FIC.some((_,i)=>!pads[i]?.isEmpty());
+  if(hs) {
+    chk(60); doc.setFillColor(10,22,40); doc.rect(M,y,CW,7,'F');
+    doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(240,165,0);
+    doc.text('FIRMAS', M+3, y+5); y+=12;
+    const sw=(CW-10)/3;
+    FIC.forEach((lbl,i)=>{
+      const sx=M+i*(sw+5); doc.setDrawColor(208,216,232); doc.rect(sx,y,sw,30);
+      if(!pads[i]?.isEmpty()){try{doc.addImage(pads[i].toDataURL(),'PNG',sx+2,y+2,sw-4,26);}catch(e){}}
+      doc.setFont('helvetica','bold'); doc.setFontSize(7); doc.setTextColor(74,85,104);
+      doc.text(lbl, sx+sw/2, y+34, {align:'center'});
+    }); y+=40;
+  }
+
+  // FOOTER
+  const pg = doc.getNumberOfPages();
+  for(let p=1;p<=pg;p++){
+    doc.setPage(p);
+    doc.setFillColor(10,22,40); doc.rect(0,287,210,10,'F');
+    doc.setFont('helvetica','normal'); doc.setFontSize(7); doc.setTextColor(136,153,187);
+    doc.text('Elaborado: SSMAC  |  Revisado: Gerencia de Operaciones  |  Aprobado: Dirección de Operaciones  |  No controlado a la impresión', W/2, 293, {align:'center'});
+    doc.setFont('helvetica','bold'); doc.setTextColor(240,165,0);
+    doc.text(`${p} / ${pg}`, W-M, 293, {align:'right'});
+  }
+  doc.save(`VisitaGerencial_${v('equipo')||'Eq'}_${v('fecha')||'fecha'}.pdf`);
+  shT('✅ PDF guardado correctamente','ok');
+}
+
+// ═══════════════════════════
+// ENVÍO A SHAREPOINT
+// ═══════════════════════════
+async function envi() {
+  if(busy) return;
+  if(!v('equipo')||!v('fecha')||!v('ev')){shT('⚠️ Completa Equipo, Fecha y Evaluador.','er');return;}
+  const cc = Object.values(cal).filter(x=>x).length;
+  if(cc<15){shT(`⚠️ Faltan ${15-cc} ítem(s) por calificar.`,'er');return;}
+  busy=true;
+  document.getElementById('bT').textContent='Enviando...';
+  document.getElementById('bS').classList.remove('dn');
+  document.getElementById('bE').disabled=true;
+
+  const verifs = ITS.map((txt,i)=>{
+    const n=i+1, nd=ncD[n];
+    return {
+      numero:n, descripcion:txt, calificacion:cal[n]||'',
+      nc_observacion: nd?.t||'',
+      nc_fotos: nd?.f ? Object.entries(nd.f).filter(([,d])=>d).map(([k,d])=>({nombre:`Item${n}_Foto${+k+1}.jpg`,contentBase64:d.split(',')[1]})) : []
+    };
+  });
+  const obsA = Array.from({length:20},(_,i)=>i+1).map(n=>({numero:n,texto:obs[n]?.t||'',criticidad:obs[n]?.c||'',ap:obs[n]?.a||''})).filter(o=>o.texto);
+  const chaA = CHS.map((q,i)=>({numero:i+1,pregunta:q,respuesta:cha[i+1]||''}));
+  const fgA  = Object.entries(fgn).map(([,f])=>({nombre:`FotoGen_${f.lbl.replace(/\s/g,'_')}.jpg`,contentBase64:f.du.split(',')[1],tipo:'foto_general'}));
+  const fmA  = FIC.map((l,i)=>({nombre:`Firma_${l.replace(/\s/g,'_')}.png`,contentBase64:pads[i]?.isEmpty()?'':(pads[i]?.toDataURL()||'').split(',')[1],tipo:'firma'})).filter(f=>f.contentBase64);
+  const tc2  = Object.values(cal).filter(x=>x==='C').length;
+  const payload = {
+    version:'4.0', timestamp:new Date().toISOString(), companyKey:CK,
+    header:{equipo:v('equipo'),pozo:v('pozo'),fecha:v('fecha'),supTurno:v('sT'),jefeCampo:v('jC'),base:v('ba'),jefeEquipo:v('jE'),supCliente:v('sC'),cliente:v('cl'),maniobra:v('mn'),evaluador:v('ev')},
+    gps:gps||null,
+    totales:{cumple:tc2, noCumple:Object.values(cal).filter(x=>x==='NC').length, calificacion:tc2<=8?'Requiere Mejora':tc2<=11?'Bueno':tc2<=14?'Muy Bueno':'Excelente'},
+    verificaciones:verifs, observaciones:obsA, charla:chaA, adjuntos:[...fgA,...fmA]
+  };
+
+  if(FURL.includes('TU_URL')) {
+    await new Promise(r=>setTimeout(r,1500));
+    console.log('PAYLOAD DEMO:', JSON.stringify(payload,null,2));
+    busy=false;
+    document.getElementById('bT').textContent='📤 Enviar a SharePoint';
+    document.getElementById('bS').classList.add('dn');
+    document.getElementById('bE').disabled=false;
+    shT('✅ DEMO: payload completo en consola (F12)','ok'); return;
+  }
+  try {
+    const r = await fetch(FURL,{method:'POST',headers:{'Content-Type':'application/json','x-company-key':CK},body:JSON.stringify(payload)});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    shT('✅ Enviado a SharePoint correctamente.','ok');
+    localStorage.removeItem('vg6');
+  } catch(e) { shT('❌ '+e.message,'er'); console.error(e); }
+  finally {
+    busy=false;
+    document.getElementById('bT').textContent='📤 Enviar a SharePoint';
+    document.getElementById('bS').classList.add('dn');
+    document.getElementById('bE').disabled=false;
+  }
+}
+
+// ═══════════════════════════
+// LIMPIAR
+// ═══════════════════════════
+function limp(){
+  if(!confirm('¿Limpiar todo el formulario? Esta acción no se puede deshacer.')) return;
+  ['equipo','pozo','sT','jC','ba','jE','sC','cl','mn','ev'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('fecha').value=new Date().toISOString().slice(0,10);
+  cal={}; ncD={}; obs={}; cha={}; fgn={}; gps=null;
+  document.querySelectorAll('.cb').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.crb').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.ic2').forEach(c=>{c.classList.remove('con','non');});
+  document.querySelectorAll('.ncp').forEach(p=>p.classList.remove('open'));
+  document.querySelectorAll('.oi,.api,.cta').forEach(el=>el.value='');
+  ITS.forEach((_,idx)=>{
+    const n=idx+1;
+    const ta=document.getElementById('nct'+n); if(ta) ta.value='';
+    for(let f=0;f<FPI;f++){
+      const sl=document.getElementById(`fs${n}_${f}`),im=document.getElementById(`fim${n}_${f}`);
+      if(sl&&im){im.src='';im.style.display='none';sl.classList.remove('has');sl.querySelector('.fai').style.display='';sl.querySelector('.fat').style.display='';}
+      const inp=document.getElementById(`fi${n}_${f}`);if(inp)inp.value='';
+    }
+  });
+  FGN.forEach((_,i)=>{
+    const s=document.getElementById('fg'+i),im=document.getElementById('fgi'+i);
+    if(s&&im){im.src='';im.style.display='none';s.classList.remove('has');s.querySelector('.fai').style.display='';s.querySelector('.fat').style.display='';}
+    const inp=document.getElementById('fgi_'+i);if(inp)inp.value='';
+  });
+  FIC.forEach((_,i)=>pads[i]?.clear());
+  document.getElementById('gc').value='';
+  document.getElementById('gs').textContent='Sin ubicación registrada';
+  document.getElementById('gs').className='gs';
+  upT(); upP(); localStorage.removeItem('vg6');
+  shT('Formulario limpiado.','');
+}
+
+// ═══════════════════════════
+// TOAST
+// ═══════════════════════════
+function shT(msg,type){
+  const t=document.getElementById('t0');
+  t.textContent=msg; t.className='toast show'+(type?' '+type:'');
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),4200);
+}
+</script>
+</body>
+</html>
